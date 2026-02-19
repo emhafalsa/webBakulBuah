@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuahKu — Buah Segar Langsung dari Kebun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════ NAVBAR ════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" onclick="showPage('home')">
+        <span class="logo-icon">🍊</span>
+        <span class="logo-text">BuahKu</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"     onclick="showPage('home');    closeMobileMenu()">Beranda</a></li>
+        <li><a href="#products" onclick="showPage('home');    closeMobileMenu(); scrollToProducts()">Produk</a></li>
+        <li><a href="#about"    onclick="showPage('about');   closeMobileMenu()">Tentang Kami</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCart()" aria-label="Buka keranjang">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════ PAGE: HOME ════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-circle c1"></div>
+        <div class="hero-circle c2"></div>
+        <div class="hero-circle c3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🌿 100% Organik &amp; Lokal</div>
+        <h1 class="hero-title">Buah Segar<br><em>Langsung dari Kebun</em></h1>
+        <p class="hero-desc">Dikirim dalam 24 jam. Dipetik saat matang sempurna. Rasa yang tidak bisa bohong.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="scrollToProducts()">Belanja Sekarang</button>
+          <a href="#" onclick="showPage('about'); return false;" class="btn btn-ghost">Kenali Kami →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>500+</strong><span>Produk Buah</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>10rb+</strong><span>Pelanggan</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="fruit-showcase">
+          <div class="fruit-main">🍊</div>
+          <div class="fruit-orbit o1">🍎</div>
+          <div class="fruit-orbit o2">🍋</div>
+          <div class="fruit-orbit o3">🍇</div>
+          <div class="fruit-orbit o4">🥭</div>
+          <div class="fruit-orbit o5">🍓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE STRIP -->
+    <div class="feature-strip">
+      <div class="feature-item">
+        <span class="feature-icon">🚚</span>
+        <div>
+          <strong>Gratis Ongkir</strong>
+          <small>Min. belanja Rp 100rb</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌿</span>
+        <div>
+          <strong>100% Organik</strong>
+          <small>Bebas pestisida</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⏱️</span>
+        <div>
+          <strong>Kirim 24 Jam</strong>
+          <small>Segar sampai tujuan</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔄</span>
+        <div>
+          <strong>Garansi Kualitas</strong>
+          <small>Tidak puas, uang kembali</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+      <div class="section-header">
+        <div class="section-tag">🍑 Pilihan Terbaik</div>
+        <h2 class="section-title">Produk Buah Kami</h2>
+        <p class="section-desc">Dipilih langsung dari kebun terpercaya di seluruh Indonesia</p>
+      </div>
+
+      <!-- FILTER -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all" onclick="filterProducts('all', this)">Semua</button>
+        <button class="filter-btn" data-filter="lokal" onclick="filterProducts('lokal', this)">Lokal 🇮🇩</button>
+        <button class="filter-btn" data-filter="tropis" onclick="filterProducts('tropis', this)">Tropis 🌴</button>
+        <button class="filter-btn" data-filter="impor" onclick="filterProducts('impor', this)">Impor 🌍</button>
+        <button class="filter-btn" data-filter="berry" onclick="filterProducts('berry', this)">Berry 🍓</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+  </div><!-- /page-home -->
+
+  <!-- ════════════ PAGE: ABOUT ════════════ -->
+  <div id="page-about" class="page">
+    <section class="about-hero">
+      <div class="about-hero-content">
+        <div class="section-tag" style="margin:0 auto 1rem">🌳 Kisah Kami</div>
+        <h1>Dari Kebun ke <em>Meja Makanmu</em></h1>
+        <p>Kami percaya bahwa buah segar adalah hak semua orang — bukan kemewahan.</p>
+      </div>
+    </section>
+
+    <section class="about-body">
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🌱</div>
+          <h3>Asal Buah Kami</h3>
+          <p>Seluruh buah kami berasal dari kebun mitra lokal di Jawa, Sumatera, dan Sulawesi yang telah tersertifikasi organik. Kami bermitra langsung dengan para petani — tanpa perantara, tanpa bahan kimia tambahan.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🔬</div>
+          <h3>Kontrol Kualitas</h3>
+          <p>Setiap kiriman buah melalui proses seleksi ketat di gudang kami. Tim Quality Control kami memastikan hanya buah dengan tingkat kematangan dan berat yang sempurna yang sampai di tanganmu.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🤝</div>
+          <h3>Komitmen Petani</h3>
+          <p>Kami membayar petani mitra kami dengan harga adil (fair trade), mendukung kesejahteraan mereka dan keberlangsungan pertanian organik di Indonesia untuk generasi mendatang.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🌍</div>
+          <h3>Ramah Lingkungan</h3>
+          <p>Kemasan kami menggunakan bahan daur ulang dan biodegradable. Kami juga mendonasikan 1% dari setiap penjualan untuk program penghijauan lahan pertanian.</p>
+        </div>
+      </div>
+
+      <div class="about-story">
+        <div class="about-story-img">
+          <div class="story-fruit-wall">
+            🍎🍊🍋🍇🍓<br>🥭🍑🍒🫐🍈<br>🥝🍌🍉🍐🥑
+          </div>
+        </div>
+        <div class="about-story-text">
+          <h2>Kenapa <span class="highlight">BuahKu</span>?</h2>
+          <p>Didirikan tahun 2020, BuahKu lahir dari keresahan sederhana: mengapa sulit menemukan buah yang benar-benar segar di kota? Kami menjawab pertanyaan itu dengan membangun rantai distribusi langsung dari kebun.</p>
+          <p>Hari ini, kami melayani lebih dari 10.000 pelanggan setia di seluruh Indonesia dengan 500+ jenis buah pilihan. Setiap hari, ratusan box buah segar dikirim dari gudang kami ke pintu rumah pelanggan.</p>
+          <div class="about-numbers">
+            <div class="about-num"><strong>3+</strong><span>Tahun Pengalaman</span></div>
+            <div class="about-num"><strong>50+</strong><span>Petani Mitra</span></div>
+            <div class="about-num"><strong>15</strong><span>Kota Terlayani</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-about -->
+
+  <!-- ════════════ CART SIDEBAR ════════════ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Keranjang</h2>
+      <button class="cart-close" onclick="closeCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- items injected by JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rp 0</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Ongkir</span>
+        <span id="cartShipping">Rp 15.000</span>
+      </div>
+      <div class="cart-total-row total">
+        <span>Total</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="openCheckout()">Checkout →</button>
+      <button class="btn btn-ghost btn-full" onclick="clearCart()">Kosongkan Keranjang</button>
+    </div>
+  </aside>
+
+  <!-- ════════════ CHECKOUT MODAL ════════════ -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal" id="checkoutModal">
+
+      <!-- STEP 1: FORM -->
+      <div id="checkoutStep1" class="checkout-step active">
+        <div class="modal-header">
+          <h2>📋 Detail Pemesanan</h2>
+          <button class="modal-close" onclick="closeCheckout()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" />
+          </div>
+          <div class="form-group">
+            <label>No. HP / WhatsApp *</label>
+            <input type="tel" id="buyerPhone" placeholder="08xxxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label>Alamat Pengiriman *</label>
+            <textarea id="buyerAddress" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Kode Pos"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Pilih Bank Tujuan *</label>
+            <div class="bank-options" id="bankOptions">
+              <div class="bank-opt" data-bank="BCA" onclick="selectBank(this)">
+                <div class="bank-logo">🏦</div>
+                <strong>BCA</strong>
+                <small>1234567890</small>
+              </div>
+              <div class="bank-opt" data-bank="BRI" onclick="selectBank(this)">
+                <div class="bank-logo">🏦</div>
+                <strong>BRI</strong>
+                <small>0987654321</small>
+              </div>
+              <div class="bank-opt" data-bank="Mandiri" onclick="selectBank(this)">
+                <div class="bank-logo">🏦</div>
+                <strong>Mandiri</strong>
+                <small>1122334455</small>
+              </div>
+              <div class="bank-opt" data-bank="BNI" onclick="selectBank(this)">
+                <div class="bank-logo">🏦</div>
+                <strong>BNI</strong>
+                <small>5566778899</small>
+              </div>
+            </div>
+          </div>
+          <div class="order-summary-mini" id="orderSummaryMini"></div>
+          <button class="btn btn-primary btn-full" onclick="proceedToPayment()">Lanjut ke Pembayaran →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div id="checkoutStep2" class="checkout-step">
+        <div class="modal-header">
+          <h2>💳 Instruksi Pembayaran</h2>
+          <button class="modal-close" onclick="closeCheckout()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="payment-info" id="paymentInfo">
+            <!-- injected by JS -->
+          </div>
+          <div class="qris-box">
+            <div class="qris-placeholder">
+              <div class="qris-icon">⬛⬛⬛</div>
+              <div class="qris-pattern">
+                🟫⬜🟫🟫🟫⬜🟫<br>
+                ⬜🟫⬜🟫⬜🟫⬜<br>
+                🟫⬜🟫🟫🟫⬜🟫<br>
+                🟫🟫⬜⬜🟫🟫🟫<br>
+                🟫⬜🟫🟫🟫⬜🟫<br>
+                ⬜🟫⬜🟫⬜🟫⬜<br>
+                🟫⬜🟫🟫🟫⬜🟫
+              </div>
+              <p>QRIS BuahKu</p>
+            </div>
+            <p class="qris-note">Scan menggunakan aplikasi m-banking atau e-wallet apapun</p>
+          </div>
+          <div class="payment-steps">
+            <h4>Cara Transfer M-Banking:</h4>
+            <ol id="paymentSteps"></ol>
+          </div>
+          <button class="btn btn-success btn-full" onclick="confirmPayment()">✅ Saya Sudah Bayar</button>
+          <button class="btn btn-ghost btn-full" style="margin-top:.5rem" onclick="goBackToForm()">← Kembali</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: SUCCESS -->
+      <div id="checkoutStep3" class="checkout-step">
+        <div class="modal-body success-body">
+          <div class="success-icon">🎉</div>
+          <h2>Pesanan Diterima!</h2>
+          <p>Terima kasih, <strong id="successName"></strong>!<br>Pesananmu sedang kami proses dan akan dikirim dalam 24 jam.</p>
+          <div class="order-code" id="orderCode"></div>
+          <p style="color:var(--text-muted);font-size:.85rem">Screenshot halaman ini sebagai bukti pemesanan.</p>
+          <button class="btn btn-primary btn-full" onclick="finishOrder()">Kembali Belanja 🛒</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem">
+          <span class="logo-icon">🍊</span>
+          <span class="logo-text">BuahKu</span>
+        </div>
+        <p>Menghadirkan buah segar terbaik langsung dari kebun ke pintu rumahmu.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home');return false">Beranda</a></li>
+          <li><a href="#" onclick="showPage('home');scrollToProducts();return false">Produk</a></li>
+          <li><a href="#" onclick="showPage('about');return false">Tentang Kami</a></li>
+          <li><a href="#" onclick="openCart();return false">Keranjang</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Hubungi Kami</h4>
+        <p>📞 0812-3456-7890</p>
+        <p>📧 halo@buahku.id</p>
+        <p>📍 Jakarta, Indonesia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 BuahKu. Dibuat dengan ❤️ untuk petani lokal Indonesia.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
